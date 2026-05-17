@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+
+
+  <!-- 페이지별 인라인 스타일 (_pages/*.html <style> 블록) -->
+  <style>.t-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5); }
+    .t-grid-lg { grid-template-columns:repeat(2,1fr); }
+
+    /* Calendar strip */
+    .cal-strip {
+      display:grid; grid-template-columns:repeat(7,1fr); gap:var(--sp-2);
+      margin-bottom:var(--sp-7);
+    }
+    .cal-day {
+      background:var(--surface-1); border:1px solid var(--line);
+      border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-2);
+      text-align:center; cursor:pointer;
+      transition:background var(--fast), border-color var(--fast);
+    }
+    .cal-day:hover { background:var(--surface-2); border-color:var(--line-strong); }
+    .cal-day.today { border-color:var(--primary); background:var(--primary-dim); }
+    .cal-day.has-event::after {
+      content:''; display:block; width:5px; height:5px; border-radius:50%;
+      background:var(--gold); margin:4px auto 0;
+    }
+    .cal-day__label { font-family:var(--font-mono); font-size:10px; color:var(--ink-faint); margin-bottom:2px; }
+    .cal-day__num { font-family:var(--font-display); font-size:var(--t-body-lg); font-weight:700; color:var(--ink); }
+    .cal-day.today .cal-day__num { color:var(--primary-hover); }
+
+    /* Trophy banner — image is decorative bg, content drives height */
+    .trophy-banner {
+      position:relative; border-radius:var(--r-2xl); overflow:hidden;
+      margin-bottom:var(--sp-7); border:1px solid var(--line);
+    }
+    .trophy-banner__img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover; object-position:center 25%;
+      filter:brightness(.42) saturate(.6); display:block;
+    }
+    .trophy-banner::after {
+      content:''; position:absolute; inset:0;
+      background:
+        linear-gradient(to right, rgba(1,1,2,.88) 38%, rgba(1,1,2,.25) 100%),
+        linear-gradient(to top, rgba(1,1,2,.5) 0%, transparent 55%);
+    }
+    .trophy-banner__top { position:absolute; top:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg,var(--primary),var(--gold)); z-index:2; }
+    .trophy-banner__content {
+      position:relative; z-index:1;
+      padding:var(--sp-8) var(--sp-8) var(--sp-7);
+    }
+    .trophy-banner__badge { margin-bottom:var(--sp-3); }
+    .trophy-banner__title {
+      font-family:var(--font-deco); font-size:var(--t-display); font-weight:900;
+      letter-spacing:-.04em; color:var(--ink); margin-bottom:var(--sp-2);
+    }
+    .trophy-banner__meta { font-size:var(--t-body-lg); color:var(--ink-muted); margin-bottom:var(--sp-5); }
+    .trophy-banner__stats { display:flex; gap:var(--sp-6); margin-bottom:var(--sp-5); }
+    .trophy-stat { }
+    .trophy-stat__val { font-family:var(--font-display); font-size:var(--t-heading); font-weight:700; color:var(--ink); }
+    .trophy-stat__lbl { font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle); }
+    .trophy-banner__btns { display:flex; gap:var(--sp-3); }
+
+    @media(max-width:1024px) {
+      .t-grid,.t-grid-lg { grid-template-columns:repeat(2,1fr); }
+      .cal-strip { grid-template-columns:repeat(4,1fr); }
+    }
+    @media(max-width:768px) {
+      .t-grid,.t-grid-lg { grid-template-columns:1fr; }
+      .cal-strip { grid-template-columns:repeat(4,1fr); }
+      .trophy-banner__content { padding:var(--sp-7) var(--sp-5) var(--sp-6); }
+      .trophy-banner__title { font-size:var(--t-section); }
+      .trophy-banner__btns { flex-direction:column; }
+    }</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+
+<!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="/assets/hero-gold.png" alt="" loading="eager"/>
+    </div>
+    <div class="container page-hero__content">
+      <div class="page-hero__tag"><span class="badge badge-gold">340+ Active</span></div>
+      <h1 class="page-hero__title">Tournaments</h1>
+      <p class="page-hero__desc">From free beginner cups to elite grandmaster championships. Find your level and compete for glory.</p>
+    </div>
+  </section>
+
+  <!-- Featured Tournament -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom:var(--sp-4);">Flagship Event</p>
+      <div class="trophy-banner anim">
+        <div class="trophy-banner__top"></div>
+        <img class="trophy-banner__img" src="/assets/hero-dark.png" alt="Royal Crown Championship" loading="lazy"/>
+        <div class="trophy-banner__content">
+          <div>
+            <div class="trophy-banner__badge">
+              <span class="badge badge-live">Live · Round 4 of 7</span>
+              &nbsp;<span class="badge badge-gold">$5,000 Prize</span>
+            </div>
+            <h2 class="trophy-banner__title">Royal Crown<br/>Championship</h2>
+            <p class="trophy-banner__meta">The monthly flagship event. 64 top-rated players. 7 rounds of pure chess.</p>
+            <div class="trophy-banner__stats">
+              <div class="trophy-stat">
+                <p class="trophy-stat__val">64</p>
+                <p class="trophy-stat__lbl">Players</p>
+              </div>
+              <div class="trophy-stat">
+                <p class="trophy-stat__val">$5K</p>
+                <p class="trophy-stat__lbl">Prize Pool</p>
+              </div>
+              <div class="trophy-stat">
+                <p class="trophy-stat__val">R4/7</p>
+                <p class="trophy-stat__lbl">Current Round</p>
+              </div>
+              <div class="trophy-stat">
+                <p class="trophy-stat__val">2700+</p>
+                <p class="trophy-stat__lbl">Min Rating</p>
+              </div>
+            </div>
+            <div class="trophy-banner__btns">
+              <button class="btn btn-gold btn-lg" data-cta="watch">▶ Watch Live</button>
+              <button class="btn btn-outline btn-lg">View Standings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="sec-head sec-head--split" style="margin-bottom:var(--sp-5);">
+        <div>
+          <p class="eyebrow">Schedule</p>
+          <h2 class="sec-title">This Week's Events</h2>
+        </div>
+        <button class="btn btn-ghost">Full Calendar →</button>
+      </div>
+      <div class="cal-strip anim">
+        <div class="cal-day">
+          <p class="cal-day__label">MON</p><p class="cal-day__num">12</p>
+        </div>
+        <div class="cal-day today has-event">
+          <p class="cal-day__label">TUE</p><p class="cal-day__num">13</p>
+        </div>
+        <div class="cal-day has-event">
+          <p class="cal-day__label">WED</p><p class="cal-day__num">14</p>
+        </div>
+        <div class="cal-day">
+          <p class="cal-day__label">THU</p><p class="cal-day__num">15</p>
+        </div>
+        <div class="cal-day has-event">
+          <p class="cal-day__label">FRI</p><p class="cal-day__num">16</p>
+        </div>
+        <div class="cal-day has-event">
+          <p class="cal-day__label">SAT</p><p class="cal-day__num">17</p>
+        </div>
+        <div class="cal-day has-event">
+          <p class="cal-day__label">SUN</p><p class="cal-day__num">18</p>
+        </div>
+      </div>
+
+      <!-- Filter + grid -->
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">All Tournaments</p>
+          <h2 class="sec-title">Find Your Event</h2>
+        </div>
+        <div class="tabs" data-tab-group="t-filter">
+          <button class="tab" data-tab-val="all">All</button>
+          <button class="tab" data-tab-val="open">Open</button>
+          <button class="tab" data-tab-val="elite">Elite</button>
+          <button class="tab" data-tab-val="beginner">Beginner</button>
+        </div>
+      </div>
+
+      <div class="t-grid">
+        <article class="t-card anim" data-delay="0">
+          <div class="t-card__icon">⚔️</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-live">Live</span><span class="badge badge-gold">Prize</span>
+          </div>
+          <h3 class="t-card__name">Royal Crown Championship</h3>
+          <p class="t-card__desc">Top 64 rated players compete in 7 rounds of classical chess for the ultimate monthly crown.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">64</span><span class="stat-lbl">Players</span></div>
+            <div class="stat-item"><span class="stat-val">$5K</span><span class="stat-lbl">Prize</span></div>
+            <div class="stat-item"><span class="stat-val">R4/7</span><span class="stat-lbl">Round</span></div>
+          </div>
+          <button class="btn btn-gold btn-sm" data-cta="watch">Watch Live</button>
+        </article>
+
+        <article class="t-card anim" data-delay="80">
+          <div class="t-card__icon">⚡</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-blue">Open</span><span class="badge badge-dim">Blitz</span>
+          </div>
+          <h3 class="t-card__name">Weekly Blitz Cup</h3>
+          <p class="t-card__desc">Fast 3+0 blitz knockout every weekend. Open to all ratings above 1200. Winner takes glory.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">128</span><span class="stat-lbl">Registered</span></div>
+            <div class="stat-item"><span class="stat-val">Sat</span><span class="stat-lbl">Starts</span></div>
+            <div class="stat-item"><span class="stat-val">Free</span><span class="stat-lbl">Entry</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-modal-open="login">Join Tournament</button>
+        </article>
+
+        <article class="t-card anim" data-delay="160">
+          <div class="t-card__icon">🏅</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-dim">Upcoming</span><span class="badge badge-dim">Beginners</span>
+          </div>
+          <h3 class="t-card__name">Pawn Stars Open</h3>
+          <p class="t-card__desc">For players under 1500. Swiss format, 7 rounds. Your first step into competitive chess.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">256</span><span class="stat-lbl">Max</span></div>
+            <div class="stat-item"><span class="stat-val">Sun</span><span class="stat-lbl">Starts</span></div>
+            <div class="stat-item"><span class="stat-val">&lt;1500</span><span class="stat-lbl">Rating</span></div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-modal-open="login">Register Now</button>
+        </article>
+
+        <article class="t-card anim" data-delay="0">
+          <div class="t-card__icon">👑</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-gold">Elite</span><span class="badge badge-dim">Invitational</span>
+          </div>
+          <h3 class="t-card__name">Grandmaster Invitational</h3>
+          <p class="t-card__desc">Invite-only event featuring the top 16 GMs on the platform. Spectator seating limited.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">16</span><span class="stat-lbl">GMs</span></div>
+            <div class="stat-item"><span class="stat-val">$20K</span><span class="stat-lbl">Prize</span></div>
+            <div class="stat-item"><span class="stat-val">Jun 1</span><span class="stat-lbl">Date</span></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-cta="watch">Watch Preview</button>
+        </article>
+
+        <article class="t-card anim" data-delay="80">
+          <div class="t-card__icon">🌍</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-blue">Open</span><span class="badge badge-dim">Rapid</span>
+          </div>
+          <h3 class="t-card__name">Nations Cup 2026</h3>
+          <p class="t-card__desc">Team-based event where players represent their country. 64 nations, 4 boards each.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">64</span><span class="stat-lbl">Nations</span></div>
+            <div class="stat-item"><span class="stat-val">Jun 7</span><span class="stat-lbl">Starts</span></div>
+            <div class="stat-item"><span class="stat-val">Free</span><span class="stat-lbl">Entry</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-modal-open="login">Join Team</button>
+        </article>
+
+        <article class="t-card anim" data-delay="160">
+          <div class="t-card__icon">🎯</div>
+          <div style="display:flex;gap:var(--sp-1);margin-bottom:var(--sp-3);">
+            <span class="badge badge-dim">Daily</span><span class="badge badge-dim">Bullet</span>
+          </div>
+          <h3 class="t-card__name">Daily Bullet Arena</h3>
+          <p class="t-card__desc">Arena format — play as many games as possible in 60 minutes. Fastest wins. Starts every day at 20:00.</p>
+          <div class="t-card__stats">
+            <div class="stat-item"><span class="stat-val">∞</span><span class="stat-lbl">Players</span></div>
+            <div class="stat-item"><span class="stat-val">Daily</span><span class="stat-lbl">Frequency</span></div>
+            <div class="stat-item"><span class="stat-val">20:00</span><span class="stat-lbl">UTC</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-modal-open="login">Join Arena</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+</div>
+</body>
+</html>

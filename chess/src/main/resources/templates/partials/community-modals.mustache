@@ -1,0 +1,73 @@
+<!-- ============================================================
+     ChessKnight — Community Modals Component
+     Post detail viewer + Compose new post
+     ============================================================ -->
+
+<!-- POST DETAIL MODAL -->
+<div id="modal-post" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-modal-close="post"></div>
+  <div class="modal-card modal-card--post" role="document">
+    <button class="modal-close" data-modal-close="post" aria-label="Close">✕</button>
+
+    <!-- Post content injected by JS -->
+    <div id="modal-post-content"></div>
+  </div>
+</div>
+
+<!-- COMPOSE MODAL -->
+<div id="modal-compose" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-modal-close="compose"></div>
+  <div class="modal-card modal-card--compose" role="document">
+    <button class="modal-close" data-modal-close="compose" aria-label="Close">✕</button>
+
+    <div class="modal-card__head">
+      <h2 class="modal-card__title">New Post</h2>
+      <p class="modal-card__sub">Share your analysis, question, or insight with the community</p>
+    </div>
+
+    <div class="modal-card__body">
+      <form id="compose-form" novalidate>
+
+        <div class="modal-field">
+          <label class="modal-label" for="post-title">Title</label>
+          <input class="input" id="post-title" type="text"
+            placeholder="e.g. Why the Sicilian Najdorf is still Black's best weapon" required/>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" for="post-category">Category</label>
+          <select class="input" id="post-category" style="cursor:pointer;">
+            <option value="">Select a category...</option>
+            <option value="strategy">Strategy</option>
+            <option value="openings">Openings</option>
+            <option value="analysis">Analysis</option>
+            <option value="tournaments">Tournaments</option>
+            <option value="help">Help & Questions</option>
+            <option value="journey">My Chess Journey</option>
+          </select>
+        </div>
+
+        <!-- Mini toolbar -->
+        <div class="compose-toolbar">
+          <button type="button" class="compose-tool" title="Bold" onclick="insertMarkdown('**','**')"><b>B</b></button>
+          <button type="button" class="compose-tool" title="Italic" onclick="insertMarkdown('_','_')"><i>I</i></button>
+          <button type="button" class="compose-tool" title="Code" onclick="insertMarkdown('`','`')">{ }</button>
+          <button type="button" class="compose-tool" title="Quote" onclick="insertMarkdown('> ','')">❝</button>
+          <div class="compose-tool-divider"></div>
+          <span class="compose-char-count"><span id="compose-chars">0</span> chars</span>
+        </div>
+
+        <div class="modal-field" style="margin-top:0;">
+          <textarea class="input compose-textarea" id="post-body" rows="9"
+            placeholder="Share your thoughts, analysis, questions...&#10;&#10;Tip: Be specific and include variations or examples for strategy posts."
+            required></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" data-modal-close="compose">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="compose-submit">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

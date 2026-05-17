@@ -1,0 +1,150 @@
+/* ============================================================
+   ChessKnight — Board Theme Picker Styles
+   Loaded only on play.html
+   ============================================================ */
+
+/* ── Theme picker container ── */
+.theme-picker-card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+.theme-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.theme-picker-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.theme-active-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--primary-hover);
+  transition: color var(--base);
+}
+
+/* ── Swatch grid ── */
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+/* ── Individual swatch ── */
+.theme-swatch {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    border-color var(--base) var(--ease),
+    transform    var(--fast) var(--spring),
+    box-shadow   var(--base) var(--ease);
+}
+
+.theme-swatch:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+
+.theme-swatch.active {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 1px var(--primary-hover), 0 4px 16px rgba(0,0,0,.5);
+}
+
+/* 2×2 checkerboard mini-board */
+.theme-swatch__board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-swatch__cell { width:100%; height:100%; }
+
+/* Checkmark for active */
+.theme-swatch__check {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  opacity: 0;
+  background: rgba(0,0,0,0.30);
+  transition: opacity var(--base);
+}
+
+.theme-swatch.active .theme-swatch__check {
+  opacity: 1;
+}
+
+/* ── Tooltip (theme name on hover) ── */
+.theme-swatch::after {
+  content: attr(data-theme-name);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-4);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fast);
+  z-index: 10;
+}
+
+.theme-swatch:hover::after {
+  opacity: 1;
+}
+
+/* ── Theme description bar ── */
+.theme-desc-bar {
+  padding: var(--sp-2) var(--sp-4) var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.theme-desc-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-align: center;
+  display: block;
+  transition: opacity var(--base);
+}
+
+/* ── Board color transition (smooth theme switch) ── */
+.board-sq {
+  transition: background 350ms var(--ease), filter 120ms !important;
+}
+
+.board-frame {
+  transition:
+    border-color 350ms var(--ease),
+    box-shadow   350ms var(--ease) !important;
+}

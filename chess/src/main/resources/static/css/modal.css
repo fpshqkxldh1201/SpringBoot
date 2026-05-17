@@ -1,0 +1,377 @@
+/* ============================================================
+   ChessKnight — Modal Styles
+   ============================================================ */
+
+/* ── Overlay backdrop ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--base) var(--ease);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Dark glass backdrop */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+/* ── Modal card ── */
+.modal-card {
+  position: relative;
+  z-index: 1;
+  background: var(--surface-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2xl);
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line-accent);
+
+  /* Entry animation */
+  transform: translateY(20px) scale(0.97);
+  transition: transform var(--slow) var(--spring);
+}
+
+.modal-overlay.open .modal-card {
+  transform: none;
+}
+
+/* Scrollbar inside modal */
+.modal-card::-webkit-scrollbar { width: 4px; }
+.modal-card::-webkit-scrollbar-track { background: transparent; }
+.modal-card::-webkit-scrollbar-thumb { background: var(--line-accent); border-radius: 2px; }
+
+/* Top accent line */
+.modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+}
+
+/* Wide variants */
+.modal-card--post,
+.modal-card--compose { max-width: 680px; }
+
+/* ── Close button ── */
+.modal-close {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-subtle);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+  z-index: 2;
+}
+.modal-close:hover { background: var(--surface-4); color: var(--ink); border-color: var(--line-accent); }
+
+/* ── Header area ── */
+.modal-card__head {
+  text-align: center;
+  padding: var(--sp-7) var(--sp-6) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--sp-4);
+}
+
+.modal-card__title {
+  font-family: var(--font-deco);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--sp-1);
+}
+
+.modal-card__sub {
+  font-size: var(--t-sm);
+  color: var(--ink-subtle);
+}
+
+/* ── Body ── */
+.modal-card__body {
+  padding: var(--sp-6);
+}
+
+/* ── Social login buttons ── */
+.modal-socials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.modal-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 11px var(--sp-5);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  font-family: var(--font-display);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+.modal-social-btn:hover { background: var(--surface-3); border-color: var(--line-accent); color: var(--ink); }
+.modal-social-btn span {
+  width: 20px; height: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 14px;
+}
+
+/* ── Divider with label ── */
+.modal-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  color: var(--ink-faint);
+}
+.modal-divider::before,
+.modal-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+.modal-divider span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+
+/* ── Form fields ── */
+.modal-field {
+  margin-bottom: var(--sp-4);
+}
+
+.modal-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 6px;
+}
+
+.modal-field__err {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+/* Password field with toggle */
+.modal-pw-wrap { position: relative; }
+.modal-pw-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  opacity: 0.5;
+  padding: 2px;
+  transition: opacity var(--fast);
+}
+.modal-pw-toggle:hover { opacity: 1; }
+.modal-pw-wrap .input { padding-right: 36px; }
+
+.modal-forgot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--primary-hover);
+  text-decoration: none;
+  transition: opacity var(--fast);
+}
+.modal-forgot:hover { opacity: 0.75; }
+
+/* ── Footer text ── */
+.modal-footer-txt {
+  text-align: center;
+  font-size: var(--t-sm);
+  color: var(--ink-subtle);
+  margin-top: var(--sp-5);
+}
+.modal-link {
+  color: var(--primary-hover);
+  text-decoration: none;
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+.modal-link:hover { opacity: 0.8; }
+
+/* ── POST DETAIL styles ── */
+.post-detail__head {
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.post-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  flex-wrap: wrap;
+}
+.post-detail__title {
+  font-family: var(--font-display);
+  font-size: var(--t-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.post-detail__body {
+  padding: var(--sp-5) var(--sp-6);
+  font-size: var(--t-body-lg);
+  color: var(--ink-muted);
+  line-height: 1.8;
+  border-bottom: 1px solid var(--line);
+}
+.post-detail__body p { margin-bottom: var(--sp-4); }
+.post-detail__body p:last-child { margin-bottom: 0; }
+
+/* Comments */
+.post-detail__comments {
+  padding: var(--sp-5) var(--sp-6);
+}
+.comments-title {
+  font-family: var(--font-display);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+.comment {
+  display: flex;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.comment:last-of-type { border-bottom: none; }
+.comment__body { flex: 1; }
+.comment__author {
+  font-family: var(--font-display);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.comment__time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  display: inline-block;
+  margin-left: var(--sp-2);
+}
+.comment__text {
+  font-size: var(--t-sm);
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* Reply input */
+.comment-reply {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+.comment-reply .input { flex: 1; }
+
+/* ── COMPOSE styles ── */
+.compose-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-bottom: none;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.compose-tool {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--ink-subtle);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+.compose-tool:hover { background: var(--surface-3); color: var(--ink); border-color: var(--line-strong); }
+.compose-tool-divider { width: 1px; height: 18px; background: var(--line-strong); margin: 0 var(--sp-1); }
+.compose-char-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.compose-textarea {
+  border-radius: 0 0 var(--r-md) var(--r-md) !important;
+  resize: vertical;
+  min-height: 180px;
+  font-size: var(--t-body-lg);
+  line-height: 1.7;
+}
+
+/* ── Body lock when modal open ── */
+body.modal-lock { overflow: hidden; }
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .modal-overlay { padding: var(--sp-3); align-items: flex-end; }
+  .modal-card { border-radius: var(--r-2xl) var(--r-2xl) 0 0; max-height: 92vh; }
+  .modal-card--post,
+  .modal-card--compose { max-width: 100%; }
+}

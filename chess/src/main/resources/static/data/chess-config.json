@@ -1,0 +1,57 @@
+{
+  "boardSize": 8,
+
+  "pieces": {
+    "king":   { "white": "♔", "black": "♚", "value": 0,  "label": "King"   },
+    "queen":  { "white": "♕", "black": "♛", "value": 9,  "label": "Queen"  },
+    "rook":   { "white": "♖", "black": "♜", "value": 5,  "label": "Rook"   },
+    "bishop": { "white": "♗", "black": "♝", "value": 3,  "label": "Bishop" },
+    "knight": { "white": "♘", "black": "♞", "value": 3,  "label": "Knight" },
+    "pawn":   { "white": "♙", "black": "♟", "value": 1,  "label": "Pawn"   }
+  },
+
+  "initialPosition": {
+    "white": {
+      "king":   ["e1"],
+      "queen":  ["d1"],
+      "rook":   ["a1", "h1"],
+      "bishop": ["c1", "f1"],
+      "knight": ["b1", "g1"],
+      "pawn":   ["a2", "b2", "c2", "d2", "e2", "f2", "g2", "h2"]
+    },
+    "black": {
+      "king":   ["e8"],
+      "queen":  ["d8"],
+      "rook":   ["a8", "h8"],
+      "bishop": ["c8", "f8"],
+      "knight": ["b8", "g8"],
+      "pawn":   ["a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7"]
+    }
+  },
+
+  "timeControl": {
+    "bullet":    { "minutes": 1,  "increment": 0,  "label": "Bullet 1+0"    },
+    "blitz3":    { "minutes": 3,  "increment": 0,  "label": "Blitz 3+0"     },
+    "blitz5":    { "minutes": 5,  "increment": 0,  "label": "Blitz 5+0"     },
+    "rapid10":   { "minutes": 10, "increment": 0,  "label": "Rapid 10+0"    },
+    "rapid15":   { "minutes": 15, "increment": 10, "label": "Rapid 15+10"   },
+    "classical": { "minutes": 30, "increment": 0,  "label": "Classical 30+0" }
+  },
+
+  "defaultTimeControl": "rapid10",
+
+  "players": {
+    "white": {
+      "name":   "You",
+      "rating": 1847,
+      "title":  null,
+      "avatar": "Y"
+    },
+    "black": {
+      "name":   "Opponent",
+      "rating": 1862,
+      "title":  "FM",
+      "avatar": "O"
+    }
+  }
+}

@@ -1,0 +1,409 @@
+/* ============================================================
+   ChessKnight — Chess Game Page Styles
+   Loaded only on play.html via _pages/play.html <links> block
+   ============================================================ */
+
+/* ── Page layout ── */
+.game-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: var(--sp-6) 0 var(--sp-8);
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-6);
+  align-items: start;
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 var(--sp-6);
+}
+
+/* ── Board column ── */
+.board-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+
+/* ── Player panel ── */
+.player-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--sp-3) var(--sp-4);
+  width: 100%;
+  transition: border-color var(--base), box-shadow var(--base);
+}
+.player-panel.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), var(--shadow-glow-p);
+}
+
+.player-info-block { flex: 1; min-width: 0; }
+.player-name {
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.player-rating {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 1px;
+}
+
+.captured-pieces {
+  font-size: 13px;
+  letter-spacing: -3px;
+  color: var(--ink-subtle);
+  min-height: 18px;
+  margin-top: 3px;
+  line-height: 1;
+}
+.score-diff {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-subtle);
+  letter-spacing: 0;
+  margin-left: var(--sp-1);
+}
+
+/* ── Timer ── */
+.player-timer {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 6px 14px;
+  min-width: 80px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--base), border-color var(--base), background var(--base), box-shadow var(--base);
+  flex-shrink: 0;
+}
+.player-panel.active .player-timer {
+  color: var(--gold);
+  border-color: rgba(201,168,76,.4);
+  background: rgba(201,168,76,.08);
+  box-shadow: 0 0 16px rgba(201,168,76,.15);
+}
+
+/* ── Chess Board ── */
+.board-frame {
+  position: relative;
+  border: 3px solid var(--theme-border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--theme-border-dim),
+    0 0 60px var(--theme-border-glow),
+    0 24px 80px rgba(0,0,0,.7);
+  line-height: 0;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width:  clamp(280px, 52vw, 560px);
+  height: clamp(280px, 52vw, 560px);
+}
+
+/* ── Squares ── */
+.board-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 120ms;
+  aspect-ratio: 1;
+}
+/* ── 테마 CSS 변수 기본값 (Classic 테마) ── */
+:root {
+  --theme-light:       #f0d9b5;
+  --theme-dark:        #b58863;
+  --theme-border:      #c9a84c;
+  --theme-border-dim:  rgba(201,168,76,0.28);
+  --theme-border-glow: rgba(201,168,76,0.14);
+  --theme-selected:    rgba(20,185,80,0.65);
+  --theme-last-move:   rgba(205,210,60,0.50);
+  --theme-check:       rgba(220,50,50,0.72);
+  --theme-label-light: #b58863;
+  --theme-label-dark:  #f0d9b5;
+}
+
+.board-sq.sq-light { background: var(--theme-light); }
+.board-sq.sq-dark  { background: var(--theme-dark); }
+.board-sq:hover    { filter: brightness(1.12); }
+
+/* Highlight states */
+.board-sq.sq-selected  { background: var(--theme-selected)  !important; }
+.board-sq.sq-last-move { background: var(--theme-last-move)  !important; }
+.board-sq.sq-check     { background: var(--theme-check)      !important; }
+
+/* Possible move dots */
+.board-sq.sq-possible::after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(0,0,0,.22);
+  pointer-events: none;
+}
+.board-sq.sq-possible.has-piece::after {
+  width: 92%;
+  height: 92%;
+  background: transparent;
+  border: 4px solid rgba(0,0,0,.22);
+  border-radius: 50%;
+}
+
+/* ── Chess Pieces ── */
+.chess-piece {
+  font-size: clamp(22px, 5.8vw, 48px);
+  line-height: 1;
+  user-select: none;
+  transition: transform 100ms var(--spring);
+  pointer-events: none;
+}
+.piece-white {
+  color: #fffdf7;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.5));
+}
+.piece-black {
+  color: #1c1a18;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+.board-sq:hover .chess-piece  { transform: scale(1.08) translateY(-2px); }
+.board-sq.sq-selected .chess-piece { transform: scale(1.12) translateY(-3px); }
+
+/* ── Coordinate labels ── */
+.rank-label,
+.file-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 1vw, 11px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+.rank-label { top: 2px; left: 3px; }
+.file-label { bottom: 2px; right: 3px; }
+.sq-light .rank-label,
+.sq-light .file-label { color: var(--theme-label-light); }
+.sq-dark  .rank-label,
+.sq-dark  .file-label { color: var(--theme-label-dark); }
+
+/* ── Sidebar ── */
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: 56px; /* align with black panel */
+}
+
+/* ── Move list ── */
+.move-list-card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  flex: 1;
+}
+.move-list-head {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.move-list-body {
+  padding: var(--sp-2);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.move-list-body::-webkit-scrollbar { width: 3px; }
+.move-list-body::-webkit-scrollbar-thumb { background: var(--line-accent); border-radius: 2px; }
+
+.move-row {
+  display: grid;
+  grid-template-columns: 26px 1fr 1fr;
+  gap: 2px;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: var(--r-xs);
+}
+.move-row:hover { background: var(--surface-2); }
+.move-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-align: right;
+  padding-right: 4px;
+}
+.move-san {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 3px 7px;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  transition: background var(--fast);
+}
+.move-san:hover { background: var(--surface-3); color: var(--ink); }
+.move-san.active { background: var(--primary-dim); color: var(--primary-hover); font-weight: 600; }
+
+.move-empty {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+  padding: var(--sp-5);
+  font-style: italic;
+}
+
+/* ── Controls ── */
+.game-ctrl-card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ctrl-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+  width: 100%;
+}
+.ctrl-btn:hover { background: var(--surface-3); color: var(--ink); border-color: var(--line-accent); }
+.ctrl-btn.full  { grid-column: span 2; }
+.ctrl-btn.danger:hover {
+  background: rgba(229,72,77,.1);
+  color: var(--danger);
+  border-color: rgba(229,72,77,.3);
+}
+.ctrl-btn.warn:hover {
+  background: rgba(245,166,35,.08);
+  color: var(--warning);
+  border-color: rgba(245,166,35,.3);
+}
+
+/* ── Eval bar ── */
+.eval-bar-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+.eval-bar {
+  width: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.eval-bar__black { background: #1c1a18; flex: 1; transition: flex 1s; }
+.eval-bar__white { background: var(--theme-light); flex: 1; transition: flex 1s; }
+.eval-score {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding: 2px 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── Game result overlay ── */
+.game-result {
+  position: absolute;
+  inset: 0;
+  background: rgba(1,1,2,.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--base);
+}
+.game-result.show { opacity: 1; pointer-events: all; }
+.game-result__card {
+  text-align: center;
+  padding: var(--sp-7);
+}
+.game-result__icon { font-size: 48px; margin-bottom: var(--sp-3); display: block; }
+.game-result__title {
+  font-family: var(--font-deco);
+  font-size: var(--t-display);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin-bottom: var(--sp-2);
+}
+.game-result__sub { font-size: var(--t-body-lg); color: var(--ink-subtle); margin-bottom: var(--sp-6); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: 1fr; justify-items: center; }
+  .game-sidebar { padding-top: 0; width: clamp(280px, 52vw, 560px); }
+  .ctrl-row { grid-template-columns: repeat(4, 1fr); }
+  .ctrl-btn.full { grid-column: span 4; }
+}
+@media (max-width: 600px) {
+  .game-layout { padding: 0 var(--sp-3); gap: var(--sp-3); }
+  .ctrl-row { grid-template-columns: 1fr 1fr; }
+  .ctrl-btn.full { grid-column: span 2; }
+  .game-sidebar { width: 100%; }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+
+
+  <!-- 페이지별 인라인 스타일 (_pages/*.html <style> 블록) -->
+  <style>.comm-layout { display:grid; grid-template-columns:1fr 280px; gap:var(--sp-7); }
+    .comm-posts { display:flex; flex-direction:column; gap:var(--sp-3); }
+    .comm-sidebar { display:flex; flex-direction:column; gap:var(--sp-4); }
+
+    /* Write post bar */
+    .compose-bar {
+      display:flex; align-items:center; gap:var(--sp-3);
+      background:var(--surface-1); border:1px solid var(--line);
+      border-radius:var(--r-xl); padding:var(--sp-4) var(--sp-5);
+      margin-bottom:var(--sp-5); cursor:pointer;
+      transition:border-color var(--base), background var(--base);
+    }
+    .compose-bar:hover { border-color:var(--line-strong); background:var(--surface-2); }
+    .compose-bar__input {
+      flex:1; background:transparent; border:none; outline:none;
+      font-family:var(--font-body); font-size:var(--t-body); color:var(--ink-subtle);
+      cursor:pointer; pointer-events:none;
+    }
+
+    /* Category tabs with counts */
+    .cat-tabs { display:flex; gap:var(--sp-2); flex-wrap:wrap; margin-bottom:var(--sp-5); }
+    .cat-tab {
+      display:flex; align-items:center; gap:var(--sp-1);
+      padding: var(--sp-2) var(--sp-3);
+      background:var(--surface-1); border:1px solid var(--line);
+      border-radius:var(--r-pill); cursor:pointer;
+      font-family:var(--font-display); font-size:11px; font-weight:600;
+      letter-spacing:.05em; text-transform:uppercase; color:var(--ink-subtle);
+      transition:background var(--fast), border-color var(--fast), color var(--fast);
+    }
+    .cat-tab:hover { background:var(--surface-2); color:var(--ink); border-color:var(--line-strong); }
+    .cat-tab.active { background:var(--primary-dim); color:var(--primary-hover); border-color:rgba(94,106,210,.3); }
+    .cat-tab__count {
+      background:var(--surface-3); color:var(--ink-faint);
+      border-radius:var(--r-pill); padding:1px 6px;
+      font-size:10px; font-family:var(--font-mono);
+    }
+    .cat-tab.active .cat-tab__count { background:rgba(94,106,210,.15); color:var(--primary); }
+
+    /* Trend topic */
+    .trend-item {
+      display:flex; align-items:center; gap:var(--sp-3);
+      padding:var(--sp-3) 0; border-bottom:1px solid var(--line);
+      text-decoration:none; transition:opacity var(--fast);
+    }
+    .trend-item:last-child { border-bottom:none; }
+    .trend-item:hover { opacity:.75; }
+    .trend-num { font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); width:18px; flex-shrink:0; }
+    .trend-tag { font-family:var(--font-display); font-size:var(--t-sm); font-weight:600; color:var(--ink-muted); }
+    .trend-count { font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-left:auto; }
+
+    @media(max-width:1024px) {
+      .comm-layout { grid-template-columns:1fr; }
+      .comm-sidebar { display:grid; grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px) { .comm-sidebar { grid-template-columns:1fr; } }</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+
+<!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="/assets/hero-dark.png" alt="" loading="eager"/>
+    </div>
+    <div class="container page-hero__content">
+      <div class="page-hero__tag"><span class="badge badge-blue">2.4M Members</span></div>
+      <h1 class="page-hero__title">Community</h1>
+      <p class="page-hero__desc">Share strategies, analyze games, debate openings, and connect with the world's chess community.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="comm-layout">
+
+        <!-- Main posts -->
+        <div>
+          <!-- Compose bar -->
+          <div class="compose-bar anim" data-compose="true">
+            <div class="avatar">♟</div>
+            <input class="compose-bar__input" placeholder="Share your analysis, question, or insight..." readonly/>
+            <button class="btn btn-primary btn-sm" data-compose="true">+ Post</button>
+          </div>
+
+          <!-- Category tabs -->
+          <div class="cat-tabs anim">
+            <button class="cat-tab active">All <span class="cat-tab__count">24.2K</span></button>
+            <button class="cat-tab">Strategy <span class="cat-tab__count">8.4K</span></button>
+            <button class="cat-tab">Openings <span class="cat-tab__count">5.1K</span></button>
+            <button class="cat-tab">Analysis <span class="cat-tab__count">4.8K</span></button>
+            <button class="cat-tab">Tournaments <span class="cat-tab__count">3.2K</span></button>
+            <button class="cat-tab">Help <span class="cat-tab__count">2.7K</span></button>
+          </div>
+
+          <!-- Sort bar -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4);">
+            <div class="tabs" data-tab-group="post-sort">
+              <button class="tab" data-tab-val="hot">🔥 Hot</button>
+              <button class="tab" data-tab-val="new">✨ New</button>
+              <button class="tab" data-tab-val="top">⭐ Top</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">24,218 posts</span>
+          </div>
+
+          <div class="comm-posts">
+            <article class="post-card anim" data-delay="0" data-post-id="p1" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;">K</div>
+                <span class="post-author">KingFisher_88</span>
+                <span class="badge badge-gold" style="font-size:9px;">GM</span>
+                <span class="badge badge-blue" style="font-size:9px;margin-left:var(--sp-1);">Strategy</span>
+                <span class="post-date">2h ago</span>
+              </div>
+              <h3 class="post-title">The Sicilian Najdorf: Why it's still Black's best weapon in 2026</h3>
+              <p class="post-excerpt">After analyzing 50,000+ grandmaster games from the past year, the Najdorf remains statistically the most successful defense against 1.e4. Here's the data and the reasoning...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 84</span>
+                <span class="post-stat">👁 2.1K</span>
+                <span class="post-stat">♥ 347</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+
+            <article class="post-card anim" data-delay="60" data-post-id="p2" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;">R</div>
+                <span class="post-author">RookMaster</span>
+                <span class="badge badge-blue" style="font-size:9px;margin-left:var(--sp-1);">Analysis</span>
+                <span class="post-date">5h ago</span>
+              </div>
+              <h3 class="post-title">Breaking down Magnus's immortal game vs Kasparov — move by move with engine notes</h3>
+              <p class="post-excerpt">This game was a masterclass in pawn structure manipulation. Starting from move 14, every decision was calculated several moves deep. Engine analysis shows just how deep the preparation went...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 156</span>
+                <span class="post-stat">👁 8.4K</span>
+                <span class="post-stat">♥ 921</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+
+            <article class="post-card anim" data-delay="120" data-post-id="p3" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm">P</div>
+                <span class="post-author">PawnStorm99</span>
+                <span class="badge badge-dim" style="font-size:9px;margin-left:var(--sp-1);">Journey</span>
+                <span class="post-date">1d ago</span>
+              </div>
+              <h3 class="post-title">I went from 900 to 1500 ELO in 6 months — complete study plan inside</h3>
+              <p class="post-excerpt">Six months ago I was stuck at 900 ELO and losing nearly half my games. I committed to a structured study plan and the results were dramatic. This is my complete playbook including daily schedules and resources...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 203</span>
+                <span class="post-stat">👁 42K</span>
+                <span class="post-stat">♥ 3.2K</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+
+            <article class="post-card anim" data-delay="180" data-post-id="p4" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm" style="background:var(--surface-4);">Q</div>
+                <span class="post-author">QueenGambit</span>
+                <span class="badge badge-gold" style="font-size:9px;margin-left:var(--sp-1);">Tournament</span>
+                <span class="post-date">2d ago</span>
+              </div>
+              <h3 class="post-title">Royal Crown Championship Round 4 Recap — three top-10 seeds eliminated</h3>
+              <p class="post-excerpt">Round 4 delivered some shocking results. Three of the top-10 seeds were eliminated and two wildcard entries are now in the semi-finals. Full annotations and key moments...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 67</span>
+                <span class="post-stat">👁 5.7K</span>
+                <span class="post-stat">♥ 512</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+
+            <article class="post-card anim" data-delay="240" data-post-id="p5" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm">B</div>
+                <span class="post-author">BishopRunner</span>
+                <span class="badge badge-dim" style="font-size:9px;margin-left:var(--sp-1);">Help</span>
+                <span class="post-date">3d ago</span>
+              </div>
+              <h3 class="post-title">How do I handle the Caro-Kann as White? Struggling against defensive players</h3>
+              <p class="post-excerpt">I've been facing the Caro-Kann a lot recently and I always end up in a passive position. The classical variation gives me nothing. Looking for active lines that create real problems for Black...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 44</span>
+                <span class="post-stat">👁 1.3K</span>
+                <span class="post-stat">♥ 89</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+
+            <article class="post-card anim" data-delay="300" data-post-id="p6" style="cursor:pointer;">
+              <div class="post-head">
+                <div class="avatar avatar-sm" style="background:var(--surface-4);">N</div>
+                <span class="post-author">NightOwl_Chess</span>
+                <span class="badge badge-blue" style="font-size:9px;margin-left:var(--sp-1);">Opening</span>
+                <span class="post-date">4d ago</span>
+              </div>
+              <h3 class="post-title">King's Indian Deep Dive: The Mar del Plata variation explained</h3>
+              <p class="post-excerpt">The Mar del Plata is one of the most exciting and double-edged lines in the King's Indian. Black launches a kingside attack while White counters on the queenside — pure chess chaos...</p>
+              <div class="post-foot">
+                <span class="post-stat">💬 91</span>
+                <span class="post-stat">👁 3.8K</span>
+                <span class="post-stat">♥ 654</span>
+                <span class="post-stat" style="margin-left:auto;">↑ Share</span>
+              </div>
+            </article>
+          </div>
+
+          <div style="text-align:center;margin-top:var(--sp-6);">
+            <button class="btn btn-ghost">Load More Posts →</button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="comm-sidebar">
+
+          <div class="s-card anim">
+            <p class="s-card__title">🔥 Trending</p>
+            <div>
+              <a href="#" class="trend-item"><span class="trend-num">#1</span><span class="trend-tag">#SicilianDefense</span><span class="trend-count">2.1K</span></a>
+              <a href="#" class="trend-item"><span class="trend-num">#2</span><span class="trend-tag">#RoyalCrown</span><span class="trend-count">1.8K</span></a>
+              <a href="#" class="trend-item"><span class="trend-num">#3</span><span class="trend-tag">#AIvsHuman</span><span class="trend-count">1.4K</span></a>
+              <a href="#" class="trend-item"><span class="trend-num">#4</span><span class="trend-tag">#Openings2026</span><span class="trend-count">980</span></a>
+              <a href="#" class="trend-item"><span class="trend-num">#5</span><span class="trend-tag">#MagnusFan</span><span class="trend-count">740</span></a>
+            </div>
+          </div>
+
+          <div class="s-card anim">
+            <p class="s-card__title">🌟 Top Contributors</p>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-3);">
+              <div style="display:flex;align-items:center;gap:var(--sp-3);">
+                <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;font-weight:900;">K</div>
+                <div style="flex:1;"><p style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">KingFisher_88</p><p style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);">1,204 posts · 42K likes</p></div>
+                <span class="badge badge-gold" style="font-size:9px;">♛</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--sp-3);">
+                <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;">R</div>
+                <div style="flex:1;"><p style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">RookMaster</p><p style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);">892 posts · 28K likes</p></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--sp-3);">
+                <div class="avatar avatar-sm">P</div>
+                <div style="flex:1;"><p style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">PawnStorm99</p><p style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);">741 posts · 21K likes</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-card anim" style="background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border-color:rgba(94,106,210,.2);">
+            <p class="s-card__title">📬 Newsletter</p>
+            <p style="font-size:var(--t-sm);color:var(--ink-subtle);margin-bottom:var(--sp-4);line-height:1.65;">Weekly tactics, GM recaps, and tournament news delivered every Monday.</p>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
+              <input type="email" class="input" placeholder="your@email.com" aria-label="Email address"/>
+              <button class="btn btn-primary" style="width:100%;" data-cta="signup">Subscribe Free</button>
+            </div>
+          </div>
+
+          <div class="s-card anim">
+            <p class="s-card__title">📊 Community Stats</p>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
+              <div style="display:flex;justify-content:space-between;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Members</span><span style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">2.4M</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Online Now</span><span style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--success);">42,810</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Posts Today</span><span style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">1,284</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Countries</span><span style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">190+</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+{{> partials/community-modals}}
+</div>
+</body>
+</html>

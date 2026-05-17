@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+
+
+  <!-- 페이지별 인라인 스타일 (_pages/*.html <style> 블록) -->
+  <style>.lb-layout { display:grid; grid-template-columns:1fr 320px; gap:var(--sp-7); }
+    .lb-sidebar { display:flex; flex-direction:column; gap:var(--sp-4); }
+
+    /* Top-3 podium */
+    .podium { display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:var(--sp-3); margin-bottom:var(--sp-7); align-items:end; }
+    .podium-card {
+      background:var(--surface-1); border:1px solid var(--line);
+      border-radius:var(--r-xl); padding:var(--sp-5); text-align:center;
+      position:relative; overflow:hidden;
+      transition:transform var(--base), box-shadow var(--base);
+    }
+    .podium-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lift); }
+    .podium-card.first {
+      background:linear-gradient(135deg, var(--surface-2), var(--surface-1));
+      border-color:rgba(201,168,76,.35);
+    }
+    .podium-card.first::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));
+    }
+    .podium-card.second { padding-bottom:var(--sp-4); }
+    .podium-card.third  { padding-bottom:var(--sp-4); }
+    .podium__crown { font-size:32px; margin-bottom:var(--sp-3); display:block; }
+    .podium__pos {
+      font-family:var(--font-display); font-size:var(--t-xs); font-weight:700;
+      letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint);
+      margin-bottom:var(--sp-2);
+    }
+    .podium__avatar {
+      width:56px; height:56px; border-radius:50%; margin:0 auto var(--sp-3);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:22px; font-weight:900;
+    }
+    .podium-card.first .podium__avatar {
+      background:linear-gradient(135deg,var(--gold),var(--gold-light));
+      color:#000; border:2px solid rgba(201,168,76,.5);
+      box-shadow:0 0 24px var(--gold-glow);
+    }
+    .podium-card.second .podium__avatar { background:var(--surface-3); color:var(--ink); border:2px solid #a8b0be; }
+    .podium-card.third  .podium__avatar { background:var(--surface-3); color:var(--ink); border:2px solid #c47c30; }
+    .podium__name {
+      font-family:var(--font-display); font-size:var(--t-body); font-weight:700;
+      letter-spacing:-.01em; color:var(--ink); margin-bottom:2px;
+    }
+    .podium__country { font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-bottom:var(--sp-3); }
+    .podium__elo {
+      font-family:var(--font-display); font-size:var(--t-card); font-weight:700;
+      letter-spacing:-.02em;
+    }
+    .podium-card.first .podium__elo { color:var(--gold); }
+    .podium-card.second .podium__elo { color:#a8b0be; }
+    .podium-card.third  .podium__elo { color:#c47c30; }
+
+    /* My stats card */
+    .my-stats {
+      background:linear-gradient(135deg, var(--surface-2), var(--surface-1));
+      border:1px solid rgba(94,106,210,.25); border-radius:var(--r-xl); padding:var(--sp-5);
+    }
+    .my-stats__title {
+      font-family:var(--font-display); font-size:var(--t-sm); font-weight:700;
+      color:var(--ink); margin-bottom:var(--sp-4); padding-bottom:var(--sp-3);
+      border-bottom:1px solid var(--line);
+    }
+    .my-stats__row { display:flex; justify-content:space-between; align-items:center; padding:var(--sp-2) 0; }
+    .my-stats__key { font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle); }
+    .my-stats__val { font-family:var(--font-display); font-size:var(--t-sm); font-weight:700; color:var(--ink); }
+
+    @media(max-width:1024px) {
+      .lb-layout { grid-template-columns:1fr; }
+      .lb-sidebar { display:grid; grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px) {
+      .podium { grid-template-columns:1fr; }
+      .podium-card.first { order:-1; }
+      .lb-sidebar { grid-template-columns:1fr; }
+    }</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+
+<!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="/assets/hero-gold.png" alt="" loading="eager"/>
+    </div>
+    <div class="container page-hero__content">
+      <div class="page-hero__tag"><span class="badge badge-gold">Global Rankings</span></div>
+      <h1 class="page-hero__title">Leaderboard</h1>
+      <p class="page-hero__desc">The world's finest chess players ranked by ELO. The summit awaits.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Controls -->
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Rankings</p>
+          <h2 class="sec-title">Global Top Players</h2>
+        </div>
+        <div class="tabs" data-tab-group="lb-mode">
+          <button class="tab" data-tab-val="blitz">Blitz</button>
+          <button class="tab" data-tab-val="rapid">Rapid</button>
+          <button class="tab" data-tab-val="classical">Classical</button>
+          <button class="tab" data-tab-val="bullet">Bullet</button>
+        </div>
+      </div>
+
+      <!-- Podium top-3 -->
+      <div class="podium anim">
+        <div class="podium-card second">
+          <span class="podium__crown">🥈</span>
+          <p class="podium__pos">2nd Place</p>
+          <div class="podium__avatar">F</div>
+          <p class="podium__name">Fabiano C.</p>
+          <p class="podium__country">GM · USA</p>
+          <p class="podium__elo">2804</p>
+        </div>
+        <div class="podium-card first">
+          <span class="podium__crown">👑</span>
+          <p class="podium__pos">1st Place</p>
+          <div class="podium__avatar">M</div>
+          <p class="podium__name">Magnus C.</p>
+          <p class="podium__country">GM · Norway</p>
+          <p class="podium__elo">2847</p>
+        </div>
+        <div class="podium-card third">
+          <span class="podium__crown">🥉</span>
+          <p class="podium__pos">3rd Place</p>
+          <div class="podium__avatar">H</div>
+          <p class="podium__name">Hikaru N.</p>
+          <p class="podium__country">GM · USA</p>
+          <p class="podium__elo">2796</p>
+        </div>
+      </div>
+
+      <div class="lb-layout">
+
+        <!-- Main Table -->
+        <div>
+          <div class="lb-table anim">
+            <div class="lb-thead">
+              <span class="lb-col">#</span>
+              <span class="lb-col">Player</span>
+              <span class="lb-col right">ELO</span>
+              <span class="lb-col right">Win %</span>
+              <span class="lb-col right">Games</span>
+            </div>
+            <div class="lb-rows">
+              <div class="lb-row r1">
+                <span class="lb-rank gold">♛</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;">M</div>
+                  <div><p class="lb-name">Magnus C.</p><p class="lb-country">GM · Norway</p></div>
+                </div>
+                <span class="lb-elo">2847</span><span class="lb-win">73.4%</span><span class="lb-games">1,842</span>
+              </div>
+              <div class="lb-row r2">
+                <span class="lb-rank silver">2</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">F</div>
+                  <div><p class="lb-name">Fabiano C.</p><p class="lb-country">GM · USA</p></div>
+                </div>
+                <span class="lb-elo">2804</span><span class="lb-win">68.9%</span><span class="lb-games">2,104</span>
+              </div>
+              <div class="lb-row r3">
+                <span class="lb-rank bronze">3</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">H</div>
+                  <div><p class="lb-name">Hikaru N.</p><p class="lb-country">GM · USA</p></div>
+                </div>
+                <span class="lb-elo">2796</span><span class="lb-win">71.2%</span><span class="lb-games">3,520</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">4</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">D</div>
+                  <div><p class="lb-name">Ding L.</p><p class="lb-country">GM · China</p></div>
+                </div>
+                <span class="lb-elo">2762</span><span class="lb-win">65.1%</span><span class="lb-games">1,640</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">5</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">A</div>
+                  <div><p class="lb-name">Alireza F.</p><p class="lb-country">GM · France</p></div>
+                </div>
+                <span class="lb-elo">2754</span><span class="lb-win">63.8%</span><span class="lb-games">1,290</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">6</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">W</div>
+                  <div><p class="lb-name">Wesley S.</p><p class="lb-country">GM · USA</p></div>
+                </div>
+                <span class="lb-elo">2748</span><span class="lb-win">62.4%</span><span class="lb-games">980</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">7</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">R</div>
+                  <div><p class="lb-name">Richard R.</p><p class="lb-country">GM · India</p></div>
+                </div>
+                <span class="lb-elo">2731</span><span class="lb-win">61.0%</span><span class="lb-games">750</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">8</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">P</div>
+                  <div><p class="lb-name">Pragg R.</p><p class="lb-country">GM · India</p></div>
+                </div>
+                <span class="lb-elo">2718</span><span class="lb-win">60.5%</span><span class="lb-games">2,190</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">9</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">V</div>
+                  <div><p class="lb-name">Vidit G.</p><p class="lb-country">GM · India</p></div>
+                </div>
+                <span class="lb-elo">2706</span><span class="lb-win">58.8%</span><span class="lb-games">1,420</span>
+              </div>
+              <div class="lb-row">
+                <span class="lb-rank">10</span>
+                <div class="lb-player">
+                  <div class="avatar avatar-sm">L</div>
+                  <div><p class="lb-name">Levon A.</p><p class="lb-country">GM · Armenia</p></div>
+                </div>
+                <span class="lb-elo">2698</span><span class="lb-win">57.4%</span><span class="lb-games">1,100</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:var(--sp-5);">
+            <button class="btn btn-ghost">Load More Rankings →</button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lb-sidebar">
+          <div class="my-stats anim">
+            <p class="my-stats__title">📊 Your Stats</p>
+            <div class="my-stats__row"><span class="my-stats__key">ELO Rating</span><span class="my-stats__val" style="color:var(--primary-hover);">1,847</span></div>
+            <div class="my-stats__row"><span class="my-stats__key">Global Rank</span><span class="my-stats__val">#18,402</span></div>
+            <div class="my-stats__row"><span class="my-stats__key">Percentile</span><span class="my-stats__val" style="color:var(--success);">Top 8%</span></div>
+            <div class="my-stats__row"><span class="my-stats__key">Win Rate</span><span class="my-stats__val" style="color:var(--success);">54.2%</span></div>
+            <div class="my-stats__row"><span class="my-stats__key">Games Played</span><span class="my-stats__val">342</span></div>
+            <div class="my-stats__row"><span class="my-stats__key">Win Streak</span><span class="my-stats__val" style="color:var(--gold);">🔥 7</span></div>
+            <div style="margin-top:var(--sp-4);">
+              <button class="btn btn-primary" style="width:100%;" data-modal-open="login" data-redirect="play.html">Play to Rank Up</button>
+            </div>
+          </div>
+
+          <div class="s-card anim">
+            <p class="s-card__title">🔥 Today's Top Mover</p>
+            <div style="display:flex;align-items:center;gap:var(--sp-3);">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;font-weight:900;">P</div>
+              <div style="flex:1;">
+                <p style="font-family:var(--font-display);font-size:var(--t-sm);font-weight:700;color:var(--ink);">Pragg R.</p>
+                <p style="font-family:var(--font-mono);font-size:11px;color:var(--success);">+42 ELO today · ↑ Rank #24</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-card anim">
+            <p class="s-card__title">🎯 Daily Puzzle</p>
+            <div style="border-radius:var(--r-md);overflow:hidden;margin-bottom:var(--sp-4);border:1px solid var(--line);">
+              <img src="/assets/chess-cartoon.png" alt="Puzzle" style="width:100%;filter:brightness(.75);display:block;" loading="lazy"/>
+            </div>
+            <p style="font-size:var(--t-sm);color:var(--ink-subtle);margin-bottom:var(--sp-4);line-height:1.65;">
+              White to move. Find checkmate in 3.
+            </p>
+            <button class="btn btn-gold btn-sm" style="width:100%;" data-cta="puzzle">Solve Puzzle</button>
+          </div>
+
+          <div class="s-card anim">
+            <p class="s-card__title">🌍 By Country</p>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:var(--t-sm);color:var(--ink-muted);font-family:var(--font-body);">🇷🇺 Russia</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">2,840 avg</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:var(--t-sm);color:var(--ink-muted);font-family:var(--font-body);">🇺🇸 USA</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">2,782 avg</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:var(--t-sm);color:var(--ink-muted);font-family:var(--font-body);">🇮🇳 India</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">2,760 avg</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:var(--t-sm);color:var(--ink-muted);font-family:var(--font-body);">🇨🇳 China</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">2,741 avg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+</div>
+</body>
+</html>

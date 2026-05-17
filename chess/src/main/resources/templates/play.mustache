@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+  <link rel="stylesheet" href="/css/chess-game.css"/>
+  <link rel="stylesheet" href="/css/board-themes.css"/>
+  <script src="/js/board-themes.js" defer></script>
+  <script src="/js/chess-game.js" defer></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+<section class="game-page">
+  <div class="game-layout">
+
+    <!-- ── 보드 컬럼 ── -->
+    <div class="board-col">
+
+      <!-- 흑 플레이어 패널 -->
+      <div class="player-panel" id="panel-black">
+        <div class="avatar" id="avatar-black"
+             style="background:var(--surface-3);border-color:var(--line-strong);">O</div>
+        <div class="player-info-block">
+          <div class="player-name" id="name-black">Opponent</div>
+          <div class="player-rating" id="rating-black">— ELO</div>
+          <div class="captured-pieces" id="captured-black"></div>
+        </div>
+        <div class="player-timer" id="timer-black">10:00</div>
+      </div>
+
+      <!-- 체스 보드 -->
+      <div class="eval-bar-wrap">
+        <div class="eval-bar" title="Position evaluation">
+          <div class="eval-bar__black" id="eval-black" style="flex:1;"></div>
+          <div class="eval-bar__white" id="eval-white" style="flex:1;"></div>
+        </div>
+        <div class="board-frame">
+          <div class="chess-board" id="chess-board"
+               role="grid" aria-label="Chess board">
+          </div>
+          <div class="game-result" id="game-result">
+            <div class="game-result__card">
+              <span class="game-result__icon" id="result-icon">🏆</span>
+              <h2 class="game-result__title">Game Over</h2>
+              <p  class="game-result__sub"  id="result-text">Result</p>
+              <div style="display:flex;gap:var(--sp-3);justify-content:center;">
+                <button class="btn btn-gold btn-lg" id="btn-play-again">Play Again</button>
+                <a href="/" class="btn btn-outline btn-lg">Home</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 백 플레이어 패널 -->
+      <div class="player-panel active" id="panel-white">
+        <div class="avatar" id="avatar-white"
+             style="background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;font-weight:900;">Y</div>
+        <div class="player-info-block">
+          <div class="player-name" id="name-white">You</div>
+          <div class="player-rating" id="rating-white">— ELO</div>
+          <div class="captured-pieces" id="captured-white"></div>
+        </div>
+        <div class="player-timer active" id="timer-white">10:00</div>
+      </div>
+
+    </div>
+
+    <!-- ── 사이드바 ── -->
+    <div class="game-sidebar">
+
+      <!-- 무브 내비게이션 -->
+      <div class="game-ctrl-card">
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="btn-start"  title="First move">⏮</button>
+          <button class="ctrl-btn" id="btn-prev"   title="Previous move">◀</button>
+          <button class="ctrl-btn" id="btn-next"   title="Next move">▶</button>
+          <button class="ctrl-btn" id="btn-end"    title="Last move">⏭</button>
+        </div>
+      </div>
+
+      <!-- 무브 리스트 -->
+      <div class="move-list-card">
+        <div class="move-list-head">
+          <span>Move History</span>
+          <span id="move-count" style="font-family:var(--font-mono);font-weight:400;">0 moves</span>
+        </div>
+        <div class="move-list-body" id="move-list-body">
+          <p class="move-empty">No moves yet. White to move.</p>
+        </div>
+      </div>
+
+      <!-- 게임 컨트롤 -->
+      <div class="game-ctrl-card">
+        <button class="ctrl-btn full" id="btn-flip">⟳ &nbsp;Flip Board</button>
+        <div class="ctrl-row">
+          <button class="ctrl-btn warn"   id="btn-draw">½ &nbsp;Draw</button>
+          <button class="ctrl-btn danger" id="btn-resign">🏳 &nbsp;Resign</button>
+        </div>
+      </div>
+
+      <!-- 테마 선택 -->
+      <div class="theme-picker-card">
+        <div class="theme-picker-head">
+          <span class="theme-picker-label">🎨 Board Theme</span>
+          <span class="theme-active-name" id="theme-active-name">클래식</span>
+        </div>
+        <div class="theme-swatches" id="theme-picker"></div>
+        <div class="theme-desc-bar">
+          <span class="theme-desc-text" id="theme-desc-text">전통적인 나무 체스판</span>
+        </div>
+      </div>
+
+      <!-- 게임 정보 -->
+      <div class="s-card" style="font-size:var(--t-sm);">
+        <p class="s-card__title">♟ Game Info</p>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Time Control</span>
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--ink);" id="info-tc">Rapid 10+0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Variant</span>
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--ink);">Standard</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);">Your Color</span>
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--ink);">White ♔</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+</div>
+</body>
+</html>

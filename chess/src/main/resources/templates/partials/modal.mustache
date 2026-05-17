@@ -1,0 +1,113 @@
+<!-- ============================================================
+     ChessKnight — Login Modal Component
+     Injected by loader.js, toggled by main.js
+     ============================================================ -->
+<div id="modal-login" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+  <div class="modal-backdrop" data-modal-close="login"></div>
+
+  <div class="modal-card modal-card--login" role="document">
+    <!-- Close -->
+    <button class="modal-close" data-modal-close="login" aria-label="Close">✕</button>
+
+    <!-- Header -->
+    <div class="modal-card__head">
+      <div class="modal-logo">
+        <div class="nav__logo-icon" style="width:40px;height:40px;font-size:22px;border-radius:10px;">♛</div>
+      </div>
+      <h2 class="modal-card__title" id="modal-login-title">Welcome Back</h2>
+      <p class="modal-card__sub">Sign in to your ChessKnight account</p>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-card__body">
+      <!-- 컨텍스트 메시지 (Play Now로 열렸을 때 표시) -->
+    <div id="modal-login-ctx" style="
+      display:none;
+      background:var(--primary-dim);
+      border:1px solid rgba(94,106,210,.25);
+      border-radius:var(--r-md);
+      padding:10px 14px;
+      font-family:var(--font-display);
+      font-size:12px;
+      font-weight:600;
+      color:var(--primary-hover);
+      text-align:center;
+      margin-bottom:var(--sp-4);
+    "></div>
+      <div class="modal-socials">
+        <button class="modal-social-btn" onclick="window.toast('Google login coming soon','info')">
+          <span>G</span> Continue with Google
+        </button>
+        <button class="modal-social-btn" onclick="window.toast('Discord login coming soon','info')">
+          <span>⚡</span> Continue with Discord
+        </button>
+      </div>
+
+      <div class="modal-divider"><span>or sign in with email</span></div>
+
+      <!-- Form -->
+      <form id="login-form" novalidate>
+        <div class="modal-field">
+          <label class="modal-label" for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email" required/>
+          <p class="modal-field__err" id="login-email-err"></p>
+        </div>
+        <div class="modal-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="modal-label" for="login-pw" style="margin-bottom:0;">Password</label>
+            <a href="#" class="modal-forgot" onclick="window.toast('Password reset email sent!','success');return false;">Forgot password?</a>
+          </div>
+          <div class="modal-pw-wrap">
+            <input class="input" id="login-pw" type="password" placeholder="••••••••" autocomplete="current-password" required/>
+            <button type="button" class="modal-pw-toggle" id="pw-toggle" aria-label="Show password">👁</button>
+          </div>
+          <p class="modal-field__err" id="login-pw-err"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;" id="login-submit">
+          Sign In to ChessKnight
+        </button>
+      </form>
+
+      <p class="modal-footer-txt">
+        Don't have an account?
+        <a href="#" class="modal-link" id="switch-to-signup">Create free account →</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sign-up panel (hidden by default, shown on toggle) -->
+  <div class="modal-card modal-card--signup" id="modal-signup-card" style="display:none;" role="document">
+    <button class="modal-close" data-modal-close="login" aria-label="Close">✕</button>
+    <div class="modal-card__head">
+      <div class="modal-logo">
+        <div class="nav__logo-icon" style="width:40px;height:40px;font-size:22px;border-radius:10px;">♛</div>
+      </div>
+      <h2 class="modal-card__title">Join ChessKnight</h2>
+      <p class="modal-card__sub">Create your free account — takes 30 seconds</p>
+    </div>
+    <div class="modal-card__body">
+      <form id="signup-form" novalidate>
+        <div class="modal-field">
+          <label class="modal-label" for="signup-name">Username</label>
+          <input class="input" id="signup-name" type="text" placeholder="ChessMaster99" required/>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" for="signup-email">Email</label>
+          <input class="input" id="signup-email" type="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" for="signup-pw">Password</label>
+          <input class="input" id="signup-pw" type="password" placeholder="Min 8 characters" required/>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:4px;">
+          Create Free Account
+        </button>
+      </form>
+      <p class="modal-footer-txt">
+        Already have an account?
+        <a href="#" class="modal-link" id="switch-to-login">Sign in →</a>
+      </p>
+    </div>
+  </div>
+</div>

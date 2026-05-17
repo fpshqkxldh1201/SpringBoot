@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+
+
+  <!-- 페이지별 인라인 스타일 (_pages/*.html <style> 블록) -->
+  <style>/* ── HOME-ONLY STYLES ── */
+
+    /* Hero */
+    .hero {
+      position:relative; min-height:100vh;
+      display:flex; align-items:center; overflow:hidden;
+    }
+    .hero__bg { position:absolute; inset:0; z-index:0; }
+    .hero__bg img {
+      width:100%; height:100%; object-fit:cover; object-position:center 30%;
+      filter:brightness(.45) saturate(.7);
+    }
+    .hero__bg::after {
+      content:''; position:absolute; inset:0;
+      background:
+        linear-gradient(to right, rgba(1,1,2,.82) 38%, rgba(1,1,2,.08) 100%),
+        linear-gradient(to bottom, transparent 60%, var(--canvas) 100%);
+    }
+    .hero__content { position:relative; z-index:1; max-width:640px; padding:var(--sp-9) 0; }
+    .hero__kicker {
+      display:inline-flex; align-items:center; gap:var(--sp-2);
+      font-family:var(--font-display); font-size:11px; font-weight:700;
+      letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+      margin-bottom:var(--sp-5);
+    }
+    .hero__kicker-dot { width:4px; height:4px; border-radius:50%; background:var(--gold); }
+    .hero__title {
+      font-family:var(--font-deco);
+      font-size:var(--t-hero); font-weight:900;
+      letter-spacing:-.05em; line-height:.92;
+      color:var(--ink); margin-bottom:var(--sp-5);
+      text-shadow:0 2px 60px rgba(0,0,0,.6);
+    }
+    .hero__title em {
+      font-style:normal;
+      background:linear-gradient(135deg, var(--gold), #f5e090, var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; background-size:200% 100%;
+      animation:shimmer 4s linear infinite;
+    }
+    .hero__sub {
+      font-size:var(--t-body-lg); color:var(--ink-muted); line-height:1.65;
+      font-style:italic; font-weight:300; max-width:480px; margin-bottom:var(--sp-7);
+    }
+    .hero__btns { display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-bottom:var(--sp-7); }
+    .hero__stats { display:flex; align-items:center; gap:var(--sp-5); flex-wrap:wrap; }
+    .hero__stat-val {
+      font-family:var(--font-display); font-size:var(--t-heading); font-weight:700;
+      letter-spacing:-.03em; color:var(--ink);
+    }
+    .hero__stat-lbl { font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle); }
+    .hero__divider { width:1px; height:32px; background:var(--line-strong); }
+    /* Scroll cue */
+    .scroll-cue {
+      position:absolute; bottom:var(--sp-6); left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:var(--sp-2);
+      color:var(--ink-faint); font-family:var(--font-mono); font-size:10px;
+      letter-spacing:.1em; text-transform:uppercase; z-index:1;
+      animation:float 3s ease-in-out infinite;
+    }
+    .scroll-cue__arrow {
+      width:20px; height:20px;
+      border-right:1px solid currentColor;
+      border-bottom:1px solid currentColor;
+      transform:rotate(45deg);
+    }
+
+    /* Features split */
+    .feat-split {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:var(--sp-8); align-items:center;
+    }
+    .feat-split__img {
+      position:relative; border-radius:var(--r-xl); overflow:hidden;
+      border:1px solid var(--line-strong);
+      box-shadow:var(--shadow-lift);
+      animation:float 7s ease-in-out infinite;
+    }
+    .feat-split__img img { width:100%; display:block; }
+    .feat-split__img::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, transparent 60%, rgba(94,106,210,.12) 100%);
+      pointer-events:none;
+    }
+    .feat-items { display:flex; flex-direction:column; gap:var(--sp-5); }
+    .feat-item { display:flex; gap:var(--sp-4); }
+    .feat-item__ico {
+      width:42px; height:42px; border-radius:var(--r-md); flex-shrink:0; margin-top:2px;
+      background:var(--primary-dim); border:1px solid rgba(94,106,210,.2);
+      display:flex; align-items:center; justify-content:center; font-size:20px;
+    }
+    .feat-item__title {
+      font-family:var(--font-display); font-size:var(--t-body-lg); font-weight:700;
+      letter-spacing:-.02em; color:var(--ink); margin-bottom:4px;
+    }
+    .feat-item__desc { font-size:var(--t-sm); color:var(--ink-subtle); line-height:1.65; }
+
+    /* Showcase carousel (manual scroll) */
+    .showcase-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5);
+    }
+    .showcase-card {
+      position:relative; border-radius:var(--r-xl); overflow:hidden;
+      aspect-ratio:4/3; cursor:pointer; border:1px solid var(--line);
+      transition:transform var(--base) var(--ease), box-shadow var(--base) var(--ease),
+                 border-color var(--base) var(--ease);
+    }
+    .showcase-card:hover { transform:scale(1.02); box-shadow:var(--shadow-lift); border-color:var(--gold); }
+    .showcase-card img { width:100%; height:100%; object-fit:cover; }
+    .showcase-card__overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(1,1,2,.85) 0%, transparent 60%);
+    }
+    .showcase-card__label {
+      position:absolute; bottom:var(--sp-4); left:var(--sp-4); right:var(--sp-4);
+    }
+    .showcase-card__title {
+      font-family:var(--font-display); font-size:var(--t-card); font-weight:700;
+      letter-spacing:-.02em; color:var(--ink); display:block;
+    }
+    .showcase-card__sub {
+      font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle); display:block; margin-top:2px;
+    }
+
+    /* Testimonials */
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5); }
+    .testi-card {
+      background:var(--surface-1); border:1px solid var(--line); border-radius:var(--r-xl);
+      padding:var(--sp-6);
+      transition:border-color var(--base) var(--ease), transform var(--base) var(--ease);
+    }
+    .testi-card:hover { border-color:var(--line-strong); transform:translateY(-3px); }
+    .testi-quote {
+      font-size:var(--t-body-lg); color:var(--ink-muted); line-height:1.65;
+      font-style:italic; margin-bottom:var(--sp-5);
+    }
+    .testi-author { display:flex; align-items:center; gap:var(--sp-3); }
+    .testi-name {
+      font-family:var(--font-display); font-size:var(--t-sm); font-weight:700;
+      letter-spacing:-.01em; color:var(--ink);
+    }
+    .testi-role { font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); }
+
+    @media(max-width:1024px) {
+      .feat-split { grid-template-columns:1fr; }
+      .feat-split__img { max-width:440px; margin:0 auto; animation:none; }
+      .showcase-grid,.testi-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px) {
+      .hero__btns { flex-direction:column; }
+      .showcase-grid,.testi-grid { grid-template-columns:1fr; }
+    }</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+
+<!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="/assets/hero-dark.png" alt="" loading="eager" fetchpriority="high"/>
+    </div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__kicker anim" data-delay="0">
+          <span class="hero__kicker-dot"></span>
+          The World's Chess Community
+          <span class="hero__kicker-dot"></span>
+        </div>
+        <h1 class="hero__title anim" data-delay="80">
+          Play.<br/><em>Conquer.</em><br/>Rule.
+        </h1>
+        <p class="hero__sub anim" data-delay="160">
+          Join 2.4 million players. Every match is a battle of minds.
+          Every tournament shapes your legacy. Where will you stand?
+        </p>
+        <div class="hero__btns anim" data-delay="240">
+          <button class="btn btn-gold btn-lg" data-modal-open="login" data-redirect="play.html">♟ Play Now</button>
+          <a href="/play" class="btn btn-outline btn-lg">🎯 혼자 연습</a>
+          <a href="/live-games" class="btn btn-ghost btn-lg">▶ 라이브 경기 시청</a>
+        </div>
+        <div class="hero__stats anim" data-delay="320">
+          <div>
+            <p class="hero__stat-val">2.4M+</p>
+            <p class="hero__stat-lbl">Players</p>
+          </div>
+          <div class="hero__divider"></div>
+          <div>
+            <p class="hero__stat-val">18K</p>
+            <p class="hero__stat-lbl">Live Games</p>
+          </div>
+          <div class="hero__divider"></div>
+          <div>
+            <p class="hero__stat-val">340+</p>
+            <p class="hero__stat-lbl">Tournaments</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-cue__arrow"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ══ STATS STRIP ══ -->
+  <section aria-label="Platform statistics">
+    <div class="container">
+      <div class="stats-strip anim">
+        <div class="stat-strip-item">
+          <span class="stat-strip-val" data-count="2400000" data-suffix="+">0</span>
+          <span class="stat-strip-lbl">Registered Players</span>
+        </div>
+        <div class="stat-strip-item">
+          <span class="stat-strip-val" data-count="18432">0</span>
+          <span class="stat-strip-lbl">Live Games Right Now</span>
+        </div>
+        <div class="stat-strip-item">
+          <span class="stat-strip-val" data-count="340" data-suffix="+">0</span>
+          <span class="stat-strip-lbl">Active Tournaments</span>
+        </div>
+        <div class="stat-strip-item">
+          <span class="stat-strip-val" data-count="4.9" data-suffix="/5">0</span>
+          <span class="stat-strip-lbl">Community Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT / FEATURES ══ -->
+  <section class="section">
+    <div class="container">
+      <div class="feat-split">
+        <div class="feat-split__img anim" data-delay="0">
+          <img src="/assets/hero-gold.png" alt="Premium chess pieces — gold and silver" loading="lazy"/>
+        </div>
+        <div class="feat-items">
+          <div class="anim" data-delay="0">
+            <p class="eyebrow">Why ChessKnight</p>
+            <h2 class="sec-title">Chess at the<br/>Highest Level</h2>
+            <p class="sec-desc">Everything you need to play, learn, and compete — built for serious players who demand the best.</p>
+          </div>
+          <div class="feat-item anim" data-delay="100">
+            <div class="feat-item__ico">⚡</div>
+            <div>
+              <p class="feat-item__title">Real-Time AI Analysis</p>
+              <p class="feat-item__desc">Engine-powered evaluation on every position. Find blunders, discover brilliant moves, and grow after every game.</p>
+            </div>
+          </div>
+          <div class="feat-item anim" data-delay="170">
+            <div class="feat-item__ico">🏆</div>
+            <div>
+              <p class="feat-item__title">World-Class Tournaments</p>
+              <p class="feat-item__desc">From free weekly blitz cups to elite championship events with real prize pools. Find your level.</p>
+            </div>
+          </div>
+          <div class="feat-item anim" data-delay="240">
+            <div class="feat-item__ico">📖</div>
+            <div>
+              <p class="feat-item__title">Grandmaster Lessons</p>
+              <p class="feat-item__desc">Structured courses, interactive puzzles, and opening theory taught by world-class players.</p>
+            </div>
+          </div>
+          <div class="feat-item anim" data-delay="310">
+            <div class="feat-item__ico">🌐</div>
+            <div>
+              <p class="feat-item__title">Global Community</p>
+              <p class="feat-item__desc">Connect, analyze, and discuss with 2.4 million passionate players from 190+ countries, 24/7.</p>
+            </div>
+          </div>
+          <div class="anim" data-delay="380">
+            <button class="btn btn-primary btn-lg" data-modal-open="login" data-redirect="play.html">Create Free Account →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GAME MODES SHOWCASE ══ -->
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Play Your Way</p>
+          <h2 class="sec-title">All Game Modes</h2>
+          <p class="sec-desc">From lightning-fast bullet to long classical battles — choose your battlefield.</p>
+        </div>
+        <a href="/live-games" class="btn btn-ghost">View Live Games →</a>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-card anim" data-delay="0">
+          <img src="/assets/hero-dark.png" alt="Dramatic dark chess" loading="lazy"/>
+          <div class="showcase-card__overlay"></div>
+          <div class="showcase-card__label">
+            <span class="showcase-card__title">Classical Chess</span>
+            <span class="showcase-card__sub">30+ min · The purist's game</span>
+          </div>
+        </div>
+        <div class="showcase-card anim" data-delay="80">
+          <img src="/assets/chess-classic.png" alt="Wooden chess game" loading="lazy"/>
+          <div class="showcase-card__overlay"></div>
+          <div class="showcase-card__label">
+            <span class="showcase-card__title">Rapid & Blitz</span>
+            <span class="showcase-card__sub">3–15 min · High tension</span>
+          </div>
+        </div>
+        <div class="showcase-card anim" data-delay="160">
+          <img src="/assets/chess-cartoon.png" alt="Chess game" loading="lazy"/>
+          <div class="showcase-card__overlay"></div>
+          <div class="showcase-card__label">
+            <span class="showcase-card__title">Puzzle Rush</span>
+            <span class="showcase-card__sub">Tactics · Solve to win</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head" style="text-align:center; max-width:520px; margin:0 auto var(--sp-7);">
+        <p class="eyebrow" style="justify-content:center; display:flex;">Community Voices</p>
+        <h2 class="sec-title">Trusted by Players Worldwide</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card anim" data-delay="0">
+          <p class="testi-quote">"ChessKnight's analysis tools helped me jump from 1200 to 1800 ELO in under a year. The post-game breakdowns are genuinely world-class."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;font-weight:900;">K</div>
+            <div>
+              <p class="testi-name">KingFisher_88</p>
+              <p class="testi-role">1,842 ELO · 3 years member</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card anim" data-delay="80">
+          <p class="testi-quote">"The tournament system is the best I've seen online. Fair pairings, great prize structure, and the community around each event is electric."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;">R</div>
+            <div>
+              <p class="testi-name">RookMaster</p>
+              <p class="testi-role">2,104 ELO · GM candidate</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card anim" data-delay="160">
+          <p class="testi-quote">"I started as a complete beginner. The courses and puzzle system here got me competitive faster than I ever imagined. Genuinely life-changing."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:var(--surface-4); color:var(--ink-subtle);">P</div>
+            <div>
+              <p class="testi-name">PawnStorm99</p>
+              <p class="testi-role">1,340 ELO · 1 year member</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA BANNER ══ -->
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="cta-banner anim">
+        <div class="cta-banner__deco" aria-hidden="true">♛</div>
+        <div>
+          <h2 class="cta-banner__title">Your First Move Starts Here</h2>
+          <p class="cta-banner__desc">Free forever. No credit card needed. Join millions of players today.</p>
+        </div>
+        <div class="cta-banner__btns">
+          <button class="btn btn-gold btn-lg" data-modal-open="login" data-redirect="play.html">Create Free Account</button>
+          <a href="/play" class="btn btn-outline btn-lg">🎯 혼자 연습</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+</div>
+</body>
+</html>

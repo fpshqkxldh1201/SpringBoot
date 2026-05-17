@@ -1,0 +1,97 @@
+/* ============================================================
+   ChessKnight — Design Tokens (Linear DESIGN.md × Chess)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Canvas & Surfaces (Linear dark system) ── */
+  --canvas:          #010102;
+  --surface-1:       #0d0e11;
+  --surface-2:       #141619;
+  --surface-3:       #1b1d23;
+  --surface-4:       #22252d;
+
+  /* ── Hairlines ── */
+  --line:            #1e2128;
+  --line-strong:     #2a2e38;
+  --line-accent:     #363b48;
+
+  /* ── Primary — Lavender (Linear) ── */
+  --primary:         #5e6ad2;
+  --primary-hover:   #828fff;
+  --primary-focus:   #5e69d1;
+  --primary-glow:    rgba(94,106,210,0.2);
+  --primary-dim:     rgba(94,106,210,0.08);
+
+  /* ── Chess Gold (secondary accent) ── */
+  --gold:            #c9a84c;
+  --gold-light:      #e4c76e;
+  --gold-dim:        rgba(201,168,76,0.12);
+  --gold-glow:       rgba(201,168,76,0.25);
+
+  /* ── Text ── */
+  --ink:             #f7f8f8;
+  --ink-muted:       #d0d6e0;
+  --ink-subtle:      #8a8f98;
+  --ink-faint:       #62666d;
+
+  /* ── Semantic ── */
+  --success:         #27a644;
+  --danger:          #e5484d;
+  --live:            #ff4444;
+
+  /* ── Fonts ── */
+  --font-display:    'Cinzel', Georgia, serif;
+  --font-deco:       'Cinzel Decorative', Georgia, serif;
+  --font-body:       'Crimson Pro', Georgia, serif;
+  --font-mono:       'JetBrains Mono', monospace;
+
+  /* ── Type scale ── */
+  --t-hero:    clamp(44px, 7vw, 84px);
+  --t-display: clamp(32px, 4vw, 52px);
+  --t-section: clamp(26px, 3vw, 38px);
+  --t-heading: 24px;
+  --t-card:    19px;
+  --t-body-lg: 17px;
+  --t-body:    15px;
+  --t-sm:      13px;
+  --t-xs:      11px;
+  --t-mono:    13px;
+
+  /* ── Spacing ── */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  24px;
+  --sp-6:  32px;
+  --sp-7:  48px;
+  --sp-8:  64px;
+  --sp-9:  96px;
+
+  /* ── Radius ── */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   8px;
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-2xl:  24px;
+  --r-pill: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-card:    0 0 0 1px var(--line), 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-glow-p:  0 0 40px var(--primary-glow);
+  --shadow-glow-g:  0 0 40px var(--gold-glow);
+  --shadow-lift:    0 12px 48px rgba(0,0,0,0.6);
+
+  /* ── Motion ── */
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --fast:   150ms;
+  --base:   250ms;
+  --slow:   400ms;
+
+  /* ── Layout ── */
+  --max-w:    1280px;
+  --nav-h:    64px;
+}

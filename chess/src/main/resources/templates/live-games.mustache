@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> partials/head}}
+
+
+  <!-- 페이지별 인라인 스타일 (_pages/*.html <style> 블록) -->
+  <style>.games-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5); }
+    .games-featured {
+      display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-5);
+      margin-bottom:var(--sp-7);
+    }
+    .featured-game {
+      position:relative; border-radius:var(--r-xl); overflow:hidden;
+      cursor:pointer; border:1px solid var(--line);
+      transition:border-color var(--base), transform var(--base), box-shadow var(--base);
+    }
+    .featured-game:first-child { grid-column:span 2; }
+    .featured-game:hover { border-color:var(--gold); transform:translateY(-3px); box-shadow:var(--shadow-lift); }
+    .featured-game__img { width:100%; aspect-ratio:16/7; object-fit:cover; filter:brightness(.65) saturate(.75); display:block; }
+    .featured-game:first-child .featured-game__img { aspect-ratio:21/8; }
+    .featured-game__overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(1,1,2,.95) 0%, transparent 55%);
+    }
+    .featured-game__content {
+      position:absolute; bottom:var(--sp-5); left:var(--sp-5); right:var(--sp-5);
+    }
+    .featured-game__players {
+      display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-2);
+    }
+    .featured-game__title {
+      font-family:var(--font-display); font-size:var(--t-heading); font-weight:700;
+      letter-spacing:-.02em; color:var(--ink); margin-bottom:4px;
+    }
+    .featured-game:first-child .featured-game__title { font-size:var(--t-display); }
+    .featured-game__meta { font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle); }
+    .featured-game__watch {
+      position:absolute; top:var(--sp-4); right:var(--sp-4);
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap;
+      padding:var(--sp-4) var(--sp-5);
+      background:var(--surface-1); border:1px solid var(--line);
+      border-radius:var(--r-xl); margin-bottom:var(--sp-7);
+    }
+    .filter-label {
+      font-family:var(--font-mono); font-size:11px; color:var(--ink-subtle);
+      letter-spacing:.08em; text-transform:uppercase; flex-shrink:0;
+    }
+    .filter-bar .tabs { flex:1; }
+
+    /* Pagination */
+    .pagination { display:flex; align-items:center; justify-content:center; gap:var(--sp-2); margin-top:var(--sp-7); }
+    .page-btn {
+      width:36px; height:36px; border-radius:var(--r-md);
+      background:var(--surface-1); border:1px solid var(--line);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-mono); font-size:var(--t-sm); color:var(--ink-subtle); cursor:pointer;
+      transition:background var(--fast), color var(--fast), border-color var(--fast);
+    }
+    .page-btn:hover { background:var(--surface-2); color:var(--ink); border-color:var(--line-strong); }
+    .page-btn.on { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+    @media(max-width:1024px) {
+      .games-grid { grid-template-columns:repeat(2,1fr); }
+      .games-featured { grid-template-columns:1fr; }
+      .featured-game:first-child { grid-column:span 1; }
+    }
+    @media(max-width:768px) { .games-grid { grid-template-columns:1fr; } }</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="page">
+{{> partials/header}}
+<main>
+
+
+<!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="/assets/hero-dark.png" alt="" loading="eager"/>
+    </div>
+    <div class="container page-hero__content">
+      <div class="page-hero__tag"><span class="badge badge-live">Live Now</span></div>
+      <h1 class="page-hero__title">Live Games</h1>
+      <p class="page-hero__desc">Watch grandmasters and rising stars battle in real-time. Every move, every tension — unfiltered.</p>
+    </div>
+  </section>
+
+  <!-- Featured Games -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Featured</p>
+          <h2 class="sec-title">Top Matches Right Now</h2>
+        </div>
+        <span class="badge badge-live">18,432 live</span>
+      </div>
+
+      <div class="games-featured">
+        <!-- Main feature -->
+        <div class="featured-game anim" data-delay="0">
+          <img class="featured-game__img" src="/assets/chess-classic.png" alt="Featured chess match" loading="lazy"/>
+          <div class="featured-game__overlay"></div>
+          <div class="featured-game__content">
+            <div class="featured-game__players">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:900;">M</div>
+              <span class="vs-label">VS</span>
+              <div class="avatar" style="background:var(--surface-4);">K</div>
+              <span class="badge badge-gold" style="margin-left:var(--sp-2);">♛ GM · 2847</span>
+              <span class="badge badge-live" style="margin-left:auto;">Live</span>
+            </div>
+            <p class="featured-game__title">Magnus C. vs Kasparov D.</p>
+            <p class="featured-game__meta">
+              ⏱ <span data-timer="1240">20:40</span> &nbsp;·&nbsp; Move 34 &nbsp;·&nbsp; Classical 90+30
+            </p>
+          </div>
+          <div class="featured-game__watch">
+            <button class="btn btn-gold btn-sm" data-cta="watch">▶ Watch</button>
+          </div>
+        </div>
+        <!-- Secondary -->
+        <div class="featured-game anim" data-delay="80">
+          <img class="featured-game__img" src="/assets/hero-gold.png" alt="Chess match" loading="lazy"/>
+          <div class="featured-game__overlay"></div>
+          <div class="featured-game__content">
+            <div class="featured-game__players">
+              <div class="avatar">A</div>
+              <span class="vs-label">VS</span>
+              <div class="avatar">N</div>
+            </div>
+            <p class="featured-game__title">Anand V. vs Nakamura H.</p>
+            <p class="featured-game__meta">⏱ <span data-timer="840">14:00</span> · Move 22 · Blitz 5+0</p>
+          </div>
+          <div class="featured-game__watch">
+            <button class="btn btn-outline btn-sm" data-cta="watch">▶ Watch</button>
+          </div>
+        </div>
+        <div class="featured-game anim" data-delay="160">
+          <img class="featured-game__img" src="/assets/hero-dark.png" alt="Chess match" loading="lazy"/>
+          <div class="featured-game__overlay"></div>
+          <div class="featured-game__content">
+            <div class="featured-game__players">
+              <div class="avatar">C</div>
+              <span class="vs-label">VS</span>
+              <div class="avatar">D</div>
+            </div>
+            <p class="featured-game__title">Carlini R. vs Duda P.</p>
+            <p class="featured-game__meta">⏱ <span data-timer="380">06:20</span> · Move 18 · Rapid 15+10</p>
+          </div>
+          <div class="featured-game__watch">
+            <button class="btn btn-outline btn-sm" data-cta="watch">▶ Watch</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar anim">
+        <span class="filter-label">Filter:</span>
+        <div class="tabs" data-tab-group="games-filter">
+          <button class="tab" data-tab-val="all">All Games</button>
+          <button class="tab" data-tab-val="blitz">Blitz</button>
+          <button class="tab" data-tab-val="rapid">Rapid</button>
+          <button class="tab" data-tab-val="classical">Classical</button>
+          <button class="tab" data-tab-val="bullet">Bullet</button>
+        </div>
+        <span class="filter-label" style="margin-left:auto;">18,432 games</span>
+      </div>
+
+      <!-- Game cards grid -->
+      <div class="games-grid">
+        <!-- Cards 1–6 -->
+        <script>
+          const gameData = [
+            { w:'Magnus C.',  b:'Firouzja A.',  elo:'2840',  time:'12:04', move:28, type:'Classical', img:'chess-classic' },
+            { w:'Pragg R.',   b:'Caruana F.',   elo:'2780',  time:'04:22', move:41, type:'Blitz',     img:'chess-cartoon' },
+            { w:'Giri A.',    b:'Aronian L.',   elo:'2760',  time:'09:11', move:19, type:'Rapid',     img:'hero-dark'     },
+            { w:'So W.',      b:'Mamedyarov S.',elo:'2730',  time:'02:55', move:55, type:'Bullet',    img:'hero-gold'     },
+            { w:'Duda J.',    b:'Xiong J.',     elo:'2700',  time:'18:32', move:11, type:'Classical', img:'chess-classic' },
+            { w:'Svidler P.', b:'Topalov V.',   elo:'2680',  time:'07:49', move:33, type:'Rapid',     img:'hero-dark'     },
+          ];
+        </script>
+        <!-- Statically rendered for file:// compatibility -->
+        <article class="game-card anim" data-delay="0" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/chess-classic.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-live">Live</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">M</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">F</div>
+              <span class="badge badge-gold" style="margin-left:auto;font-size:9px;">2840</span>
+            </div>
+            <p class="game-card__name">Magnus C. vs Firouzja A.</p>
+            <p class="game-card__meta">⏱ <span data-timer="724">12:04</span> · Move 28 · Classical</p>
+          </div>
+        </article>
+        <article class="game-card anim" data-delay="70" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/chess-cartoon.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-live">Live</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">P</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">C</div>
+              <span class="badge badge-blue" style="margin-left:auto;font-size:9px;">2780</span>
+            </div>
+            <p class="game-card__name">Pragg R. vs Caruana F.</p>
+            <p class="game-card__meta">⏱ <span data-timer="262">04:22</span> · Move 41 · Blitz 5+0</p>
+          </div>
+        </article>
+        <article class="game-card anim" data-delay="140" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/hero-dark.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-dim">Rapid</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">G</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">A</div>
+              <span class="badge badge-dim" style="margin-left:auto;font-size:9px;">2760</span>
+            </div>
+            <p class="game-card__name">Giri A. vs Aronian L.</p>
+            <p class="game-card__meta">⏱ <span data-timer="551">09:11</span> · Move 19 · Rapid 15+10</p>
+          </div>
+        </article>
+        <article class="game-card anim" data-delay="0" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/hero-gold.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-live">Bullet</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">S</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">M</div>
+              <span class="badge badge-dim" style="margin-left:auto;font-size:9px;">2730</span>
+            </div>
+            <p class="game-card__name">So W. vs Mamedyarov S.</p>
+            <p class="game-card__meta">⏱ <span data-timer="175">02:55</span> · Move 55 · Bullet 1+0</p>
+          </div>
+        </article>
+        <article class="game-card anim" data-delay="70" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/chess-classic.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-dim">Classical</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">D</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">X</div>
+              <span class="badge badge-dim" style="margin-left:auto;font-size:9px;">2700</span>
+            </div>
+            <p class="game-card__name">Duda J. vs Xiong J.</p>
+            <p class="game-card__meta">⏱ <span data-timer="1112">18:32</span> · Move 11 · Classical</p>
+          </div>
+        </article>
+        <article class="game-card anim" data-delay="140" data-tilt>
+          <div class="game-card__img">
+            <img src="/assets/hero-dark.png" alt="Live game" loading="lazy"/>
+            <div class="game-card__img-overlay"></div>
+            <div class="game-card__img-badges"><span class="badge badge-dim">Rapid</span></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__players">
+              <div class="avatar avatar-sm">S</div><span class="vs-label">VS</span>
+              <div class="avatar avatar-sm">T</div>
+              <span class="badge badge-dim" style="margin-left:auto;font-size:9px;">2680</span>
+            </div>
+            <p class="game-card__name">Svidler P. vs Topalov V.</p>
+            <p class="game-card__meta">⏱ <span data-timer="469">07:49</span> · Move 33 · Rapid</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination anim">
+        <button class="page-btn on">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">…</button>
+        <button class="page-btn">48</button>
+        <button class="page-btn" style="width:auto;padding:0 var(--sp-3);">Next →</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> partials/footer}}
+{{> partials/modal}}
+</div>
+</body>
+</html>
